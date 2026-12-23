@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Conduit Alembic</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top HUD -->
+    <header class="hud-bar">
+      <div class="hud-brand">
+        <span class="level-pill" id="hudLevelPill">Lv 1: Relay Trench Tutorial</span>
+      </div>
+
+      <div class="hud-metrics">
+        <div class="metric" title="Remaining time before shutdown">
+          <span class="metric-label">Time</span>
+          <span class="metric-val ok" id="hudTime">90.0s</span>
+        </div>
+        <div class="metric" title="Target flask fill and temperature">
+          <span class="metric-label">Flasks</span>
+          <span class="metric-val" id="hudFlasks">0% / 26°C</span>
+        </div>
+        <div class="metric" title="Active route status">
+          <span class="metric-label">Route</span>
+          <span class="metric-val warn" id="hudRoute">Adjusting</span>
+        </div>
+        <div class="metric" title="Voltage arc & drifting fog hazards">
+          <span class="metric-label">Hazards</span>
+          <span class="metric-val ok" id="hudHazards">Clear</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button class="icon-btn" id="btnMute" title="Toggle Sound (M)">🔊 Sound</button>
+        <button class="icon-btn restart-btn" id="btnRestart" title="Instant Restart (R)">↻ Restart</button>
+        <button class="icon-btn" id="btnMenu" title="Level Select (Esc)">☰ Menu</button>
+      </div>
+    </header>
+
+    <!-- Main Canvas Stage -->
+    <main class="stage-wrap">
+      <canvas id="gameCanvas" width="1100" height="620"></canvas>
+
+      <!-- Title & Level Select Overlay -->
+      <section class="overlay" id="titleOverlay">
+        <div class="modal-card">
+          <div class="title-header">
+            <h1 class="game-title">⚗️ Conduit Alembic</h1>
+            <button class="icon-btn" id="btnTitleMute">🔊 Sound On</button>
+          </div>
+          <p class="subtitle">
+            Operate plasma-conduit alembic assemblies in high-voltage substation trenches. Rotate conduits to route hot vapor into the Alembic condenser, deliver pure elixir to the target flask without overheating or hitting a wrong flask, dodge arcing voltage surges on exposed relays, and finish before drifting fog hides the target indicators!
+          </p>
+
+          <div class="controls-grid">
+            <div class="ctrl-chip">
+              <strong>1. Rotate Conduits</strong>
+              Click/Tap any conduit tile, or move cursor with <b>WASD / Arrows</b> and press <b>E / Enter / Q</b>.
+            </div>
+            <div class="ctrl-chip">
+              <strong>2. Route via Alembic</strong>
+              Send hot vapor into the Alembic's left port so pure cyan elixir flows out the right port.
+            </div>
+            <div class="ctrl-chip">
+              <strong>3. Control Flow</strong>
+              Press <b>Space</b> (or <b>Start Flow</b>) to open the valve. Pause anytime to dodge voltage surges!
+            </div>
+            <div class="ctrl-chip">
+              <strong>4. Quick Keys</strong>
+              <b>R</b> Instant Restart &bull; <b>M</b> Mute &bull; <b>Esc</b> Menu
+            </div>
+          </div>
+
+          <div class="levels-grid" id="levelCardsContainer"></div>
+
+          <div class="footer-row">
+            <span>Unlocked levels &amp; best completion times are saved locally in your browser.</span>
+            <button class="secondary-btn" id="btnResetSave" style="padding: 5px 10px; font-size: 0.74rem;">Reset Saved Progress</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Win / Lose Result Overlay -->
+      <section class="overlay hidden" id="resultOverlay">
+        <div class="modal-card result-card">
+          <div class="result-badge win" id="resultBadge">Elixir Isolated</div>
+          <h2 class="result-title" id="resultTitle">Level Complete!</h2>
+          <p class="result-msg" id="resultMsg"></p>
+          <div class="result-stats" id="resultStats"></div>
+          <div class="result-actions">
+            <button class="primary-btn" id="btnResultNext">Continue →</button>
+            <button class="secondary-btn" id="btnResultRetry">↻ Instant Retry (R)</button>
+            <button class="secondary-btn" id="btnResultMenu">Level Select</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Interactive Controls -->
+    <footer class="control-dock">
+      <div class="dock-group">
+        <span class="legend-chip"><span class="swatch" style="background:#fb923c;"></span>Raw Vapor (Heats Flasks!)</span>
+        <span class="legend-chip"><span class="swatch" style="background:#22d3ee;"></span>Pure Elixir (via Alembic)</span>
+        <span class="legend-chip"><span class="swatch" style="background:#a78bfa;"></span>Exposed / Voltage Surge</span>
+      </div>
+
+      <div class="dock-group">
+        <button class="rotate-btn" id="btnRotateCCW" title="Rotate Counter-Clockwise (Q)">↺ Rotate L</button>
+        <button class="rotate-btn" id="btnRotateCW" title="Rotate Clockwise (E / Enter)">↻ Rotate R</button>
+        <button class="flow-btn" id="btnFlowToggle" title="Start or Pause Flow (Space)">▶ Start Flow (Space)</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
